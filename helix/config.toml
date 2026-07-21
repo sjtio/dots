@@ -7,3 +7,11 @@ color-modes = true
 
 [editor.cursor-shape]
 insert = "bar"
+
+[keys.normal]
+"H" = "extend_to_first_nonwhitespace"
+"L" = "extend_to_line_end"
+
+[keys.select]
+"H" = "extend_to_first_nonwhitespace"
+"L" = "extend_to_line_end"
