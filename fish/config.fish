@@ -14,10 +14,10 @@ alias rm "rm --preserve-root -vi"
 alias mv "mv -vi"
 alias cp "cp -vi"
 
-if command -q exa
-    alias l "EXA_ICON_SPACING=2 exa --tree --level=1 --git --icons --all"
-    alias ll "EXA_ICON_SPACING=2 exa --tree --level=2 --git --icons --all"
-    alias la "EXA_ICON_SPACING=2 exa --long --git --icons --all"
+if command -q eza
+    alias l "EZA_ICON_SPACING=2 eza --tree --level=1 --git --icons --all"
+    alias ll "EZA_ICON_SPACING=2 eza --tree --level=2 --git --icons --all"
+    alias la "EZA_ICON_SPACING=2 eza --long --git --icons --all"
 else
     alias l "ls --color=always -AlFh --time-style=+"
 end
