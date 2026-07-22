@@ -8,10 +8,10 @@ vim.pack.add({
     'https://github.com/nvim-tree/nvim-web-devicons', --required by ...
     'https://github.com/nvim-lualine/lualine.nvim',
 
-    'https://github.com/nvim-treesitter/nvim-treesitter', -- run TSUpdate
+    'https://github.com/nvim-treesitter/nvim-treesitter', -- run :TSUpdate
 
     'https://github.com/nvim-lua/plenary.nvim', -- required by telescope
-    'https://github.com/telescope-fzf-native.nvim', -- required by telescope
+    'https://github.com/nvim-telescope/telescope-fzf-native.nvim', -- required by telescope
     'https://github.com/nvim-telescope/telescope.nvim'
   })
 
@@ -19,7 +19,11 @@ vim.pack.add({
 vim.cmd.colorscheme('gruvbox')
 vim.g.gruvbox_italic = 1
 
-require'nvim-treesitter.configs'.setup { auto_install = true }
+require('nvim-treesitter').setup { auto_install = true }
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { '<filetype>' },
+    callback = function() vim.treesitter.start() end,
+})
 
 require('lualine').setup{ options = { section_separators = '', component_separators = { left = '|', right = '|'},  } }
 require('gitsigns').setup()
@@ -60,9 +64,6 @@ vim.keymap.set('n', 'L', '$')
 vim.keymap.set('n', '<C-h>', 'H')
 vim.keymap.set('n', '<C-l>', 'L')
 
-vim.keymap.set({'n', 'v'}, ';', ':')
-vim.keymap.set({'n', 'v'}, ':', ';')
-
 vim.keymap.set({'i', 'v'}, 'jk', '<esc>')
 vim.keymap.set({'i', 'v'}, 'jK', '<esc>')
 vim.keymap.set({'i', 'v'}, 'JK', '<esc>')
@@ -71,12 +72,6 @@ vim.keymap.set({'i', 'v'}, 'Kj', '<esc>')
 vim.keymap.set({'i', 'v'}, 'KJ', '<esc>')
 vim.keymap.set({'i', 'v'}, 'kJ', '<esc>')
 vim.keymap.set({'i', 'v'}, 'kj', '<esc>')
-
-vim.keymap.set({'n', 'v'}, '<C-b>', ':Telescope buffers')
-vim.keymap.set({'n', 'v'}, ':', ';')
-
-vim.g.mapleader = ","
-vim.g.maplocalleader = "\\"
 
 local builtin = require('telescope.builtin')
 vim.keymap.set('n', '<leader>f', builtin.find_files, { desc = 'Telescope find files' })
